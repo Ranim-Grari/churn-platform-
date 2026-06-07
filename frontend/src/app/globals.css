@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #0a7aff;
+  --coral: #ff4757;
+  --mint: #2ed573;
+  --amber: #ffa502;
+  --surface: #fafbff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Glass card */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 40, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #0a7aff 0%, #9b59b6 50%, #ff4757 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #0a7aff, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Mesh background */
+.mesh-bg {
+  background-color: #fafbff;
+  background-image:
+    radial-gradient(at 40% 20%, hsla(210, 100%, 74%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(248, 100%, 74%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(355, 100%, 74%, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsla(140, 100%, 74%, 0.06) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(210, 100%, 74%, 0.1) 0px, transparent 50%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d0d7e8; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a8b4cc; }
+
+/* Custom animations */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f4ff 25%, #e0e8ff 50%, #f0f4ff 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* Risk level badges */
+.badge-high { @apply bg-red-100 text-red-700 border border-red-200; }
+.badge-medium { @apply bg-amber-100 text-amber-700 border border-amber-200; }
+.badge-low { @apply bg-emerald-100 text-emerald-700 border border-emerald-200; }
+
+/* Ticker */
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-content {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+
+/* Input styles */
+.input-glass {
+  @apply bg-white/70 backdrop-blur-sm border border-white/90 rounded-xl px-4 py-3 
+         text-gray-900 placeholder-gray-400 outline-none transition-all duration-200
+         focus:ring-2 focus:ring-primary-400/30 focus:border-primary-400 focus:bg-white
+         shadow-sm;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold px-6 py-3 
+         rounded-xl transition-all duration-200 shadow-md hover:shadow-lg 
+         active:scale-95 cursor-pointer;
+}
+
+.btn-ghost {
+  @apply bg-white/70 hover:bg-white text-gray-700 font-medium px-5 py-2.5 
+         rounded-xl border border-white/90 transition-all duration-200 
+         shadow-sm hover:shadow active:scale-95 cursor-pointer;
+}
+
+/* Sidebar active */
+.sidebar-active {
+  @apply bg-primary-500/10 text-primary-600 font-semibold;
+}
